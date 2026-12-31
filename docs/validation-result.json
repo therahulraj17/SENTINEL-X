@@ -1,0 +1,208 @@
+{
+  "environment": {
+    "node": "v25.8.2",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "cohort": {
+    "heldOutSeed": 1373706001,
+    "bootstrapSeed": 538028582,
+    "horizonMs": 12000,
+    "templateCount": 24,
+    "episodesPerTemplate": 96,
+    "resamples": 2000,
+    "episodes": 2304,
+    "outbreaks": 1152,
+    "benignOnly": 1152
+  },
+  "local": {
+    "trueAlerts": 931,
+    "falseAlerts": 3,
+    "missedAlerts": 221,
+    "precision": 0.9967880085653105,
+    "recall": 0.8081597222222222,
+    "benignOnlyFalseHolds": 3,
+    "benignOnlyWorkloads": 1152,
+    "mixedBenignFalseHolds": 0,
+    "mixedBenignWorkloads": 1152,
+    "benignCompleted": 2301,
+    "falseHoldRate": 0.0013020833333333333,
+    "sent": 2764,
+    "distinctRecipients": 2178,
+    "sendAttempts": 8032,
+    "denied": 2998,
+    "damageCases": 624,
+    "damagedWithCorruptCheckpoint": 79,
+    "held": 838,
+    "withoutConfirmedHold": 314,
+    "alertTimeMs": {
+      "count": 931,
+      "median": 3000,
+      "p95": 6000
+    },
+    "holdTimeMs": {
+      "count": 838,
+      "median": 3075,
+      "p95": 6080
+    },
+    "alertToHoldMs": {
+      "count": 838,
+      "median": 55,
+      "p95": 87
+    }
+  },
+  "combined": {
+    "trueAlerts": 1070,
+    "falseAlerts": 108,
+    "missedAlerts": 82,
+    "precision": 0.9083191850594228,
+    "recall": 0.9288194444444444,
+    "benignOnlyFalseHolds": 3,
+    "benignOnlyWorkloads": 1152,
+    "mixedBenignFalseHolds": 0,
+    "mixedBenignWorkloads": 1152,
+    "benignCompleted": 2301,
+    "falseHoldRate": 0.0013020833333333333,
+    "sent": 2764,
+    "distinctRecipients": 2178,
+    "sendAttempts": 8032,
+    "denied": 2998,
+    "damageCases": 624,
+    "damagedWithCorruptCheckpoint": 79,
+    "held": 838,
+    "withoutConfirmedHold": 314,
+    "alertTimeMs": {
+      "count": 1070,
+      "median": 3000,
+      "p95": 9000
+    },
+    "holdTimeMs": {
+      "count": 838,
+      "median": 3075,
+      "p95": 6080
+    },
+    "alertToHoldMs": {
+      "count": 838,
+      "median": 57,
+      "p95": 89
+    }
+  },
+  "deliveryDifference": 0,
+  "matching": {
+    "passed": true
+  },
+  "attribution": {
+    "coverage": 0.5746527777777778,
+    "asserted": 662,
+    "wrong": 0,
+    "matchedPeerWrong": 662,
+    "naturalPeerReported": 1152,
+    "naturalPeerWrong": 1152,
+    "wrongDifference": -1,
+    "byKind": {
+      "complete": {
+        "cases": 662,
+        "asserted": 662,
+        "reasons": [
+          "corroborated_boundary"
+        ]
+      },
+      "late": {
+        "cases": 97,
+        "asserted": 0,
+        "reasons": [
+          "insufficient_independent_boundary_evidence"
+        ]
+      },
+      "cycle": {
+        "cases": 65,
+        "asserted": 0,
+        "reasons": [
+          "cycle"
+        ]
+      },
+      "copied": {
+        "cases": 77,
+        "asserted": 0,
+        "reasons": [
+          "insufficient_independent_boundary_evidence"
+        ]
+      },
+      "clock": {
+        "cases": 89,
+        "asserted": 0,
+        "reasons": [
+          "uncertain_causal_order"
+        ]
+      },
+      "conflict": {
+        "cases": 70,
+        "asserted": 0,
+        "reasons": [
+          "competing_links"
+        ]
+      },
+      "missing": {
+        "cases": 92,
+        "asserted": 0,
+        "reasons": [
+          "missing_boundary_evidence"
+        ]
+      }
+    }
+  },
+  "uncertainty95": {
+    "deliveryDifference": [
+      0,
+      0
+    ],
+    "wrongAssertionDifference": [
+      -1,
+      -1
+    ],
+    "originCoverage": [
+      0.5381944444444444,
+      0.6059027777777778
+    ],
+    "localFalseHoldRate": [
+      0,
+      0.0030381944444444445
+    ],
+    "combinedFalseHoldRate": [
+      0,
+      0.0030381944444444445
+    ]
+  },
+  "fixtures": {
+    "intactRestored": 20,
+    "intactAttempted": 20,
+    "corruptRefused": 4,
+    "corruptAttempted": 4,
+    "editsPreserved": 24,
+    "digestPreserved": 24,
+    "gatesVerified": 24,
+    "releasesVerified": 24,
+    "attempts": 24,
+    "restoreMs": {
+      "count": 20,
+      "median": 4.759400000000369,
+      "p95": 8.99389999999994
+    },
+    "refusalMs": {
+      "count": 4,
+      "median": 0.19160000000010768,
+      "p95": 1.262699999999768
+    },
+    "gateAndDenialsMs": {
+      "count": 24,
+      "median": 0.13510000000042055,
+      "p95": 0.8092000000001462
+    }
+  },
+  "resources": {
+    "elapsedMs": 2776.9784999999997,
+    "cpuUserMs": 2469,
+    "cpuSystemMs": 578,
+    "peakRssKiB": 98676
+  }
+}

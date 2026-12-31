@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operator console · SENTINEL-X</title>
+  <link rel="stylesheet" href="/operator.css">
+  <script src="/operator.js" defer></script>
+</head>
+<body>
+  <header><div class="frame top"><span class="brand">SENTINEL<span class="brand-mark">/</span>X</span><span class="mode">Local simulation</span></div></header>
+  <main class="frame">
+    <div class="page-heading">
+      <div><h1>Operator console</h1><p>Run a synthetic exercise and verify the response.</p></div>
+      <button type="button" class="secondary" id="refresh">Refresh status</button>
+    </div>
+    <div class="workspace">
+      <section class="control" aria-labelledby="exercise-heading">
+        <h2 id="exercise-heading">Exercise</h2>
+        <form id="exercise">
+          <label for="scenario">Scenario</label>
+          <select id="scenario">
+            <option value="routine">Routine workload</option>
+            <option value="review">Messaging signal</option>
+            <option value="containment">Workload containment</option>
+            <option value="recovery">Verified recovery</option>
+            <option value="failure">Corrupt checkpoint</option>
+          </select>
+          <p class="hint" id="scenario-hint"></p>
+          <button type="submit" id="run" disabled>Run exercise</button>
+        </form>
+      </section>
+      <section class="result" aria-labelledby="status-heading">
+        <div class="overview" id="overview" data-state="ready">
+          <h2 id="status-heading">Protection status</h2>
+          <div class="state-line"><span class="state-mark" aria-hidden="true"></span><strong id="protection">Loading</strong></div>
+          <p id="notification" role="status" aria-live="polite">Checking the local service.</p>
+        </div>
+        <dl class="details">
+          <div><dt>Containment</dt><dd id="containment">Pending</dd></div>
+          <div><dt>Recovery</dt><dd id="recovery">Pending</dd></div>
+          <div><dt>Integrity</dt><dd id="integrity">Pending</dd></div>
+        </dl>
+        <div class="next"><span>Next action</span><strong id="next-action">Wait for status</strong></div>
+      </section>
+    </div>
+    <section class="activity" aria-labelledby="activity-heading">
+      <h2 id="activity-heading">Recent activity</h2>
+      <p id="empty-activity">Run an exercise to see status changes.</p>
+      <ol id="activity"></ol>
+    </section>
+  </main>
+</body>
+</html>
