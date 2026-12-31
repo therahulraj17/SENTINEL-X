@@ -100,7 +100,14 @@ test('dashboard wires routine, review, containment and recovery exercises to saf
     assert.equal(record.evidence.investigation.origin, 'mock-boundary');
     assert.equal(record.evidence.investigation.immediatePeer, 'mock-relay');
   }
-  for (const path of ['/', '/operator.js', '/operator.css', '/api/status', '/api/audit']) {
+  const activity = await app.fetchPath('/api/activity').then(response => response.json());
+  assert.deepEqual(Object.keys(activity).sort(), ['active', 'activity', 'run']);
+  assert.equal(activity.active, false);
+  assert.deepEqual(activity.activity.map(step => step.stage), ['signals', 'policy', 'recovery', 'recovery']);
+  assert.equal(activity.activity.at(-1).title, 'Checkpoint refused');
+  assert.ok(activity.activity.every(step =>
+    Object.keys(step).sort().join(',') === 'detail,stage,title,tone'));
+  for (const path of ['/', '/operator.js', '/operator.css', '/api/status', '/api/activity', '/api/audit']) {
     const response = await app.fetchPath(path);
     const content = await response.text();
     assert.doesNotMatch(content, /mock-boundary|mock-relay|localStorage|sessionStorage|indexedDB|confidence|evidenceDigest/);

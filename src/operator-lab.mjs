@@ -59,7 +59,7 @@ function syntheticAssessment() {
   return reconstructCase({ caseId, target: 'mock-recipient', asOfMs: 10 }, receipts);
 }
 
-export async function runExercise(scenario, auditSink, publish) {
+export async function runExercise(scenario, auditSink, publish, observe) {
   const requiresHold = ['containment', 'recovery', 'failure'].includes(scenario);
   const features = Object.fromEntries(FEATURE_NAMES.map(name => [name, 0]));
   if (requiresHold) Object.assign(features, { file_renamed_count: 35, total_file_events: 35 });
@@ -67,6 +67,7 @@ export async function runExercise(scenario, auditSink, publish) {
     window: { schemaVersion: 1, durationMs: 3000, endedAtMs: 6000, features },
     messaging: { schemaVersion: 1, burstObserved: scenario === 'review' },
   }, scoreSyntheticFixture);
+  await observe('signal');
   const { intent, reason } = decideContainment(assessment, { scoped: true, useCommunication: true });
   const lab = await openContainmentLab();
   try {
@@ -75,6 +76,7 @@ export async function runExercise(scenario, auditSink, publish) {
       expectedRevision: 0, expiresAtMs: Date.now() + 5000,
     });
     if (position.status === 'review') {
+      await observe('review');
       return 'review';
     }
     const contained = position.status === 'contained';
@@ -87,10 +89,12 @@ export async function runExercise(scenario, auditSink, publish) {
       }
     }
     if (!contained) {
+      await observe('allowed');
       return 'normal';
     }
 
     publish('holding');
+    await observe('held');
     let recoveryResult;
     if (scenario === 'recovery' || scenario === 'failure') {
       const recovery = openRecoveryLab();
@@ -101,6 +105,7 @@ export async function runExercise(scenario, auditSink, publish) {
         recovery.editNote('Independent lab edit');
         if (scenario === 'failure') snapshot.ciphertext[0] ^= 1;
         publish('recovering');
+        await observe('restoring');
         recoveryResult = recovery.restore({ resourceId: 'order', snapshot, key });
         const expectedStatus = scenario === 'failure' ? 'refused' : 'verified';
         if (recoveryResult.status !== expectedStatus || recovery.inspect().note !== 'Independent lab edit') {
@@ -116,6 +121,7 @@ export async function runExercise(scenario, auditSink, publish) {
       kind: 'exercise', caseId: investigation.caseId,
       evidence: { investigation, recovery: recoveryResult },
     });
+    if (recoveryResult) await observe(recoveryResult.status === 'verified' ? 'verified' : 'refused');
     if (!recoveryResult) return 'contained';
     return recoveryResult.status === 'verified' ? 'recovered' : 'recoveryFailed';
   } finally {

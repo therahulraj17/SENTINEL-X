@@ -35,3 +35,9 @@
 !/test/investigation.test.mjs
 !/test/operator.test.mjs
 !/test/recovery.test.mjs
+!/public/model-evaluation.json
+!/public/model-evaluation.png
+!/public/model-score.mjs
+!/public/model-weights.json
+!/public/model.html
+!/public/model.js

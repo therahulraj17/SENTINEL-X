@@ -1,10 +1,10 @@
 # SENTINEL-X
 
-**Private cybersecurity lab · 0.1.0-lab.1**
+**Private cybersecurity lab · 0.2.0-lab.1**
 
-Run a simulated outbreak alongside legitimate bulk edits. The operator console shows when a workload needs review, when its sends and writes are held, and whether a damaged file can be restored. Investigation evidence stays in a separate offline review workflow.
+Run a simulated outbreak alongside legitimate bulk edits. The Response Lab opens with a security awareness banner and a four-stage workflow. It shows when a workload needs review, when its sends and writes are held, and whether a damaged file can be restored. Investigation evidence stays in a separate offline review workflow.
 
-![Operator console ready for a local simulation](docs/screenshots/operator-ready.png)
+![Response Lab ready with the security awareness banner and exercise workflow](docs/screenshots/operator-ready.png)
 
 ## Run the console on Windows
 
@@ -23,7 +23,7 @@ Open the loopback address printed in the terminal. Set the port to 0 in your loc
 
 Choose **Verified recovery** and select **Run exercise**. The lab holds the suspect workload, restores a disposable order from its checkpoint, and checks that an unrelated edit survives. Then try **Corrupt checkpoint** to see recovery refused while the fixture stays isolated.
 
-![Operator console after recovery, showing the restore and integrity result](docs/screenshots/verified-recovery.png)
+![Response Lab after recovery, showing the restore and integrity result](docs/screenshots/verified-recovery.png)
 
 ## Reproduce the results
 

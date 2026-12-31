@@ -42,7 +42,9 @@ try {
   assert.ok(base, 'Expected loopback service startup');
   const get = path => fetch(base + path, { signal: AbortSignal.timeout(2500) });
   assert.deepEqual(await (await get('/api/health')).json(), { status: 'ok' });
-  assert.match(await (await get('/')).text(), /Operator console/);
+  const landing = await (await get('/')).text();
+  assert.match(landing, /<h1>Response Lab<\/h1>/);
+  assert.match(landing, /Security awareness/);
   assert.equal((await get('/api/audit')).status, 404);
 
   for (const [scenario, field, expected] of [

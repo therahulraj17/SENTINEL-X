@@ -1,0 +1,59 @@
+{
+  "scope": "Offline whole-run classification using exploratory positional labels. No verified sample join or family holdout.",
+  "dataset_sha256": {
+    "dataset - System calls.csv": "2b34272ed28a2f58d7e52318df87ec749ab00135a9961ae028142d3fd3ec6145",
+    "dataset - output.csv": "c52c222f8393012518aecdaa3cedf9c6a70be1c77526531f09e5208b2564c814"
+  },
+  "seed": 4103,
+  "python": "3.11.9",
+  "scikit_learn": "1.4.2",
+  "samples": 540,
+  "features": 5194,
+  "identical_vector_groups": 536,
+  "train_samples": 432,
+  "test_samples": 108,
+  "test_ransomware": 55,
+  "test_benign": 53,
+  "selected_model": "Logistic regression",
+  "training_cv_average_precision": {
+    "Volume baseline": 0.8720743108452822,
+    "Logistic regression": 0.9958907322862525,
+    "Random Forest": 0.9927700863993218
+  },
+  "held_out": {
+    "average_precision": 0.999344746162928,
+    "roc_auc": 0.9993138936535163,
+    "precision": 0.9821428571428571,
+    "recall": 1.0,
+    "f1": 0.990990990990991,
+    "threshold": 0.5,
+    "confusion_matrix": [
+      [
+        52,
+        1
+      ],
+      [
+        0,
+        55
+      ]
+    ]
+  },
+  "held_out_volume_baseline": {
+    "average_precision": 0.8830012352600611,
+    "roc_auc": 0.9176672384219555,
+    "precision": 0.8333333333333334,
+    "recall": 0.7272727272727273,
+    "f1": 0.7766990291262136,
+    "threshold": 0.5,
+    "confusion_matrix": [
+      [
+        45,
+        8
+      ],
+      [
+        15,
+        40
+      ]
+    ]
+  }
+}

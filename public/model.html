@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTINEL-X · Trained Model</title>
+<link rel="stylesheet" href="/operator.css">
+<script type="module" src="/model.js"></script>
+</head>
+<body>
+<header class="top"><div class="frame top-inner">
+<div class="wordmark"><span class="mark" aria-hidden="true">S</span><strong>SENTINEL<span>-X</span></strong></div>
+<a href="/">Response Lab</a>
+</div></header>
+<main class="frame">
+  <div class="intro"><p class="eyebrow">OFFLINE API-COUNT CLASSIFIER</p><h1>Trained model</h1>
+  <p>Inspect the held-out results or score a saved API-count profile.</p></div>
+  <aside class="awareness" aria-labelledby="model-awareness">
+    <span class="awareness-icon" aria-hidden="true">i</span>
+    <div><strong id="model-awareness">Security awareness</strong>
+    <p>A model score is one signal. Review the evidence before taking action. Choose a saved API-count profile for this exercise.</p></div>
+  </aside>
+  <section class="panel model-panel">
+    <h2>Held-out evaluation</h2>
+    <p id="results" role="status">Loading measured results…</p>
+    <p>Exploratory labels matched by row order. Sample identities and family-level generalisation are unverified.</p>
+    <img src="/model-evaluation.png" alt="Held-out confusion matrix, precision-recall curve, and training cross-validation comparison">
+    <p><a href="/model-evaluation.json">View full evaluation data</a></p>
+  </section>
+  <section class="panel model-panel">
+    <h2>Score a profile</h2>
+    <ol class="flow model-flow" aria-label="Profile scoring stages">
+      <li id="model-load" data-state="active" aria-current="step"><span class="flow-node" aria-hidden="true"></span><strong>Load model</strong><span class="flow-state">Loading weights</span></li>
+      <li id="model-input" data-state="waiting"><span class="flow-node" aria-hidden="true"></span><strong>Check profile</strong><span class="flow-state">Waiting</span></li>
+      <li id="model-verdict" data-state="waiting"><span class="flow-node" aria-hidden="true"></span><strong>Calculate score</strong><span class="flow-state">Waiting</span></li>
+    </ol>
+    <p>Choose one JSON array of 5,194 nonnegative API counts in the training column order. The browser scores it locally.</p>
+    <label for="profile">API-count profile</label>
+    <input id="profile" type="file" accept=".json,application/json" disabled>
+    <output id="prediction" aria-live="polite">Waiting for the model…</output>
+  </section>
+</main>
+</body>
+</html>
